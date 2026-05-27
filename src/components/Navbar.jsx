@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import 'bootstrap-icons/font/bootstrap-icons.css'
+import { Zap, ZapIcon } from 'lucide-react'
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false)
@@ -29,10 +30,11 @@ const Navbar = () => {
         <div className="flex justify-between items-center px-[10%] py-3">
           
           {/* Logo */}
-          <h1 className="text-2xl font-black text-white tracking-wide">
-            Zenith
+          <h1 className="text-2xl flex items-center gap-1 font-black text-white tracking-wide">
+            <ZapIcon />
+            Code
             <span className="text-transparent bg-linear-to-r from-blue-500 to-purple-600 bg-clip-text drop-shadow-[0_0_10px_rgba(139,92,246,0.7)]">
-              Dev
+              Vanta
             </span>
           </h1>
 

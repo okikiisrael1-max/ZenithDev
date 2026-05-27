@@ -64,7 +64,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="mailto:youremail@example.com"
+              href="mailto:onakomayaokiki@example.com"
               className="text-gray-400 hover:text-sky-400 transition"
             >
               <Mail size={20} />
@@ -83,7 +83,7 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="mt-8 text-center text-xs text-gray-500">
-          © {new Date().getFullYear()} Zenith Dev. All rights reserved.
+          © {new Date().getFullYear()} CodeVanta. All rights reserved.
         </div>
       </div>
     </footer>
