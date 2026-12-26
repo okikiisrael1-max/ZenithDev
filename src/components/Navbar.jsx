@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import 'bootstrap-icons/font/bootstrap-icons.css'
-import { Zap, ZapIcon } from 'lucide-react'
+import logo from '../assets/logo.png'
 
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false)
@@ -22,27 +22,21 @@ const Navbar = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
         className="
-          fixed top-0 left-0 w-full z-60
-          backdrop-blur-xl bg-gray-900/70
-          border-b border-white/10
+          fixed left-1/2 top-3 z-60 w-[calc(100%-1.5rem)] max-w-7xl -translate-x-1/2 rounded-2xl border border-white/10 bg-slate-950/75 shadow-2xl shadow-black/20 backdrop-blur-2xl
         "
       >
-        <div className="flex justify-between items-center px-[10%] py-3">
+        <div className="flex items-center justify-between px-4 py-2.5 sm:px-6">
           
           {/* Logo */}
-          <h1 className="text-2xl flex items-center gap-1 font-black text-white tracking-wide">
-            <ZapIcon />
-            Code
-            <span className="text-transparent bg-linear-to-r from-blue-500 to-purple-600 bg-clip-text drop-shadow-[0_0_10px_rgba(139,92,246,0.7)]">
-              Vanta
-            </span>
-          </h1>
+          <div className="flex h-10 items-center gap-2 overflow-hidden">
+          <img src={logo} alt="Onakomaya Israel logo" className="h-16 w-auto" />
+          </div>
 
           {/* Desktop Menu */}
-          <ul className="hidden sm:flex gap-8 text-sm text-gray-300">
+          <ul className="hidden items-center gap-7 text-sm text-gray-400 sm:flex">
             {navLinks.map((link, i) => (
               <li key={i} className="group relative">
-                <a href={link.href} className="transition hover:text-white">
+                <a href={link.href} className="transition hover:text-cyan-300">
                   {link.name}
                 </a>
                 {/* Neon underline */}
@@ -62,21 +56,22 @@ const Navbar = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="
-                w-36 h-10 rounded-full text-sm text-white
-                bg-linear-to-br from-blue-600 to-purple-600
+                h-10 w-32 rounded-xl text-sm font-semibold text-slate-950
+                bg-gradient-to-r from-cyan-300 to-blue-400
                 shadow-[0_0_25px_rgba(139,92,246,0.5)]
                 hover:shadow-[0_0_40px_rgba(139,92,246,0.8)]
                 transition
               "
             >
-              Whatsapp
+              Let’s talk
             </motion.button>
           </a>
 
           {/* Mobile Toggle */}
           <button
             onClick={() => setOpenMenu(!openMenu)}
-            className="sm:hidden text-2xl text-white"
+            aria-label="Open navigation"
+            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xl text-white sm:hidden"
           >
             <i className="bi bi-list"></i>
           </button>

@@ -1,84 +1,67 @@
-import React from 'react'
-import Title from './Title'
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import { assets } from '../assets/assets';
-import Skills from './Skills';
-import { motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion'
+import { Check } from 'lucide-react'
+import { assets } from '../assets/assets'
+import Skills from './Skills'
+
+const strengths = [
+  'React, Redux, Tailwind CSS and Bootstrap',
+  'Responsive, mobile-first design',
+  'Attention to performance, accessibility and SEO',
+  'Close collaboration to bring your idea to life',
+]
 
 const About = () => {
   return (
-    <div id='about' className="relative z-10 py-5">
-      <Title Title={'About Me'} Desc={'A Little About Me'} />
-
-      <div className='flex flex-col sm:flex-row px-[10%] gap-8 mt-10'>
-        
-        {/* Image */}
-        <motion.img 
-          className='rounded-lg object-cover z-50 w-full max-h-80 flex mx-auto hover:translate-y-2.5 transition duration-500 shadow-xl'
-          src={assets.hero} 
-          alt="About Image"
-          initial={{ opacity: 0, x: -50, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 1 }}
-        />
-
-        {/* Text Content */}
-        <motion.div 
-          className='flex flex-col gap-4 z-10'
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
+    <MotionConfig reducedMotion='user'>
+      <section id='about' className='w-full px-6 pt-24 text-white sm:px-[8%]'>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className='mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16'
         >
-          <p className='text-gray-400 text-lg'>
-            I’m passionate about turning ideas into functional, beautiful web applications. 
-            With expertise in{' '}
-            <span className='text-transparent font-bold bg-linear-to-r from-purple-600 to-blue-500 bg-clip-text filter drop-shadow-[0_0_10px_rgba(139,92,246,0.7)]'>
-              React, JavaScript, HTML, CSS, and modern frontend libraries
-            </span>, I specialize in building responsive, user-friendly websites that meet your goals.
-          </p>
+          <img
+            src={assets.hero}
+            alt='Onakomaya Israel'
+            loading='lazy'
+            className='aspect-4/3 w-full rounded-xl border border-white/10 object-cover lg:aspect-4/5'
+          />
 
-          <p className='text-gray-400 text-lg'>
-            I thrive on{' '}
-            <span className='text-transparent font-bold bg-linear-to-r from-purple-600 to-blue-500 bg-clip-text filter drop-shadow-[0_0_10px_rgba(139,92,246,0.7)]'>
-              problem-solving, clean code, and delivering results
-            </span> that make a real impact for clients and businesses alike.
-          </p>
-          {/* Features List */}
-          <motion.div 
-            className='mt-4 flex flex-col gap-3'
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.5 }}
-          >
-            {[
-              "Expertise in React, Redux, TailwindCSS, Bootstrap",
-              "Build responsive, mobile-first designs",
-              "Focus on performance, accessibility, and SEO-friendly code",
-              "Collaborate closely to bring your vision to life"
-            ].map((item, idx) => (
-              <p key={idx} className='flex text-gray-400 gap-2.5 items-center'>
-                <i className='bi bi-check2-circle text-2xl text-transparent font-black bg-linear-to-r from-purple-600 to-blue-500 bg-clip-text filter drop-shadow-[0_0_10px_rgba(139,92,246,0.7)] animate-pulse'></i>
-                {item}
+          <div>
+            <h2
+              style={{ fontFamily: "'Bricolage Grotesque', ui-sans-serif, sans-serif" }}
+              className='text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl'
+            >
+              About me
+            </h2>
+
+            <div className='mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-gray-400'>
+              <p>
+                I enjoy turning ideas into useful, good-looking web applications. I work mainly with
+                React, JavaScript, HTML and CSS to build responsive websites that serve your goals.
               </p>
-            ))}
-          </motion.div>
+              <p>
+                I like solving problems, writing clean code and delivering work that makes a real
+                difference to a business. I’m also growing my back-end skills with Node.js and
+                Express.
+              </p>
+            </div>
+
+            <ul className='mt-8 border-b border-white/10'>
+              {strengths.map((item) => (
+                <li key={item} className='flex items-center gap-3 border-t border-white/10 py-4'>
+                  <Check size={20} className='shrink-0 text-blue-400' aria-hidden='true' />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </motion.div>
+      </section>
 
-      </div>
-
-      {/* Frontend Skills */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.8 }}
-        className='mt-10'
-      >
-        <Skills/>
-        {/* Experience & Learning */}
-
-
-      </motion.div>
-    </div>
+      <Skills />
+    </MotionConfig>
   )
 }
 

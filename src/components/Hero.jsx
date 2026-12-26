@@ -1,102 +1,90 @@
-import React from 'react'
+import { MotionConfig, motion } from 'framer-motion'
 import { assets } from '../assets/assets'
-import { TypeAnimation } from 'react-type-animation'
-import { motion } from 'framer-motion'
+
+
+const rise = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+}
+
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400'
 
 const Hero = () => {
   return (
-    <div className='flex pt-20 px-[10%] py-5 flex-col justify-center items-center gap-5 min-h-screen w-full relative'>
-      
-      {/* Typing Animation */}
-      <motion.div
-        className='h-20'
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <TypeAnimation
-          sequence={[
-            "Ready to take your online presence to the next level?",
-            2000,
-            "",
-            "Need a stunning website for your business?",
-            2000,
-            "",
-            1000,
-            "Your business deserves a better website.",
-            2000,
-            "",
-            1000,
-          ]}
-          speed={60}
-          deletionSpeed={40}
-          repeat={Infinity}
-          className='py-2.5 text-2xl font-black md:text-4xl bg-linear-90 from-10% from-white to-gray-600 text-transparent bg-clip-text'
+    <MotionConfig reducedMotion='user'>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap');`}</style>
+
+      <section className='relative isolate flex min-h-screen w-full flex-col justify-center overflow-hidden px-6 pt-28 pb-10 text-white sm:px-[8%]'>
+        {/* Background */}
+        <img
+          src={assets.bgImage1}
+          alt=''
+          className='absolute inset-0 -z-10 h-full w-full object-cover opacity-15 mask-b-from-50%'
         />
-      </motion.div>
 
-      {/* Hero Image */}
-      <motion.img
-        src={assets.hero_img}
-        className='rounded-lg w-[90%] sm:w-1/2'
-        alt=""
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-      />
+        <div className='mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_1fr]'>
+          {/* Copy */}
+          <motion.div
+            initial='hidden'
+            animate='show'
+            transition={{ staggerChildren: 0.1 }}
+            className='text-center lg:text-left'
+          >
+            <motion.p variants={rise} className='mb-5 text-base text-gray-300 md:text-lg'>
+              I’m <span className='font-semibold text-white'>Onakomaya Israel</span>, a web developer.
+            </motion.p>
 
-      {/* Background image */}
-      <img
-        className='-z-1 w-full top-0 left-0 absolute h-screen opacity-20'
-        src={assets.bgImage1}
-        alt=""
-      />
+            <motion.h1
+              variants={rise}
+              style={{ fontFamily: "'Bricolage Grotesque', ui-sans-serif, sans-serif" }}
+              className='text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl xl:text-7xl'
+            >
+              I build digital products people enjoy using.
+            </motion.h1>
 
-      {/* Name */}
-      <motion.h1
-        className='text-center text-3xl sm:text-5xl md:text-6xl font-bold'
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.5 }}
-      >
-        I’m{' '}
-        <span className='bg-linear-120 from-blue-600 to-purple-600 font-black pl-1 text-transparent bg-clip-text'>
-          Onakomaya Israel
-        </span>
-      </motion.h1>
+            <motion.p
+              variants={rise}
+              className='mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-400 lg:mx-0'
+            >
+              For the last 5 years, I’ve helped businesses turn ideas into polished websites and mobile apps with thoughtful interfaces, reliable code, and a clear focus on users.
+            </motion.p>
 
-      {/* Description */}
-      <motion.p
-        className='text-center text-gray-400 max-w-2xl'
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.7 }}
-      >
-        I build responsive, interactive websites that are user-friendly and visually engaging. I’m currently expanding my skills into back-end development to become a full-stack developer.
-      </motion.p>
+            <motion.div
+              variants={rise}
+              className='mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start'
+            >
+              <a
+                href='#contact'
+                className={`rounded-lg bg-blue-600 px-7 py-3.5 text-center font-semibold transition-colors hover:bg-blue-500 ${focusRing}`}
+              >
+                Let’s work together
+              </a>
+              <a
+                href='#project'
+                className={`rounded-lg border border-white/20 px-7 py-3.5 text-center font-semibold transition-colors hover:border-white/50 hover:bg-white/5 ${focusRing}`}
+              >
+                Explore my work
+              </a>
+            </motion.div>
+          </motion.div>
 
-      {/* CTA Buttons */}
-      <motion.div
-        className='flex flex-col sm:flex-row gap-2.5 flex-wrap'
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.9 }}
-      >
-        <a
-          className='flex justify-center items-center w-40 h-10 bg-linear-90 transform-3d transition-all hover:to-purple-600 hover:from-blue-600 from-purple-600 to-blue-600 text-white rounded-full'
-          href="#project"
-        >
-          Recent Projects
-        </a>
-        <a
-          href="#contact"
-          className='flex justify-center items-center w-40 h-10 transition-shadow hover:border-l-blue-600 hover:border-r-purple-600 hover:shadow-lg hover:shadow-purple-600 border-b-blue-600 border-t-purple-600 border-2 bg-clip-text bg-linear-90 from-purple-600 to-blue-600 text-transparent rounded-full'
-        >
-          Contact Me
-        </a>
-      </motion.div>
-
-    </div>
+          {/* Image in a browser frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className='overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-2xl shadow-blue-950/60'
+          >
+            <img
+              src='https://images.unsplash.com/photo-1641736494173-e7d5775121b2?auto=format&fit=crop&w=1400&q=85'
+              alt='Blue-lit laptop showing a modern coding workspace'
+              className='block w-full'
+            />
+          </motion.div>
+        </div>
+      </section>
+    </MotionConfig>
   )
 }
 

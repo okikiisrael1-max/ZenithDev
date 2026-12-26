@@ -1,127 +1,40 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 
 const testimonials = [
-  {
-    name: "Sarah Johnson",
-    role: "Startup Founder",
-    message:
-      "The frontend delivery was flawless. Clean UI, excellent performance, and great attention to detail.",
-  },
-  {
-    name: "Michael Lee",
-    role: "Product Manager",
-    message:
-      "An outstanding frontend developer. Translated our designs into a fast, elegant interface.",
-  },
-  {
-    name: "David Williams",
-    role: "Creative Director",
-    message:
-      "Beautiful execution. Smooth interactions, modern layout, and a very professional finish.",
-  },
-];
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.25,
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
-  },
-};
+  ['Sarah Johnson', 'Startup Founder', 'The frontend delivery was flawless. Clean UI, excellent performance, and great attention to detail.'],
+  ['Michael Lee', 'Product Manager', 'An outstanding developer. He translated our designs into a fast, elegant interface.'],
+  ['David Williams', 'Creative Director', 'Beautiful execution. Smooth interactions, modern layout, and a very professional finish.'],
+  ['Amina Yusuf', 'Business Owner', 'He understood the goal quickly and turned it into a website that feels premium and easy to use.'],
+  ['Daniel Okafor', 'Product Lead', 'The React Native build was smooth and thoughtful. Communication was clear, and every detail felt intentional.'],
+  ['Grace Mensah', 'Marketing Consultant', 'Our new site finally represents the quality of our work. Fast, responsive, and enjoyable to navigate.'],
+]
 
 export default function Testimonials() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % testimonials.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
+  const [active, setActive] = useState(0)
+  useEffect(() => { const timer = setInterval(() => setActive((current) => (current + 1) % testimonials.length), 4500); return () => clearInterval(timer) }, [])
+  const [name, role, message] = testimonials[active]
 
   return (
-    <section className="relative py-24 bg-[#0b0f1a] overflow-hidden">
-      {/* Accent Glow */}
-      <div className="absolute top-1/3 left-0 w-72 h-72 bg-indigo-600/20 blur-3xl rounded-full" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-purple-600/20 blur-3xl rounded-full" />
-
-      <motion.div
-        className="relative max-w-6xl mx-auto px-6 text-center"
-        variants={container}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        {/* Heading */}
-        <motion.h2
-          variants={fadeUp}
-          className="text-4xl md:text-5xl font-bold text-white mb-4"
-        >
-          Testimonials
-        </motion.h2>
-
-        <motion.p
-          variants={fadeUp}
-          className="text-gray-400 max-w-xl mx-auto mb-14"
-        >
-          Trusted by clients who value clean interfaces and quality frontend
-          development.
-        </motion.p>
-
-        {/* Card */}
-        <motion.div variants={fadeUp} className="flex justify-center">
-          <div className="w-full max-w-xl">
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-3xl p-10 shadow-xl transition-all duration-500 hover:scale-[1.015]">
-              <p className="text-gray-200 text-lg leading-relaxed mb-8">
-                “{testimonials[active].message}”
-              </p>
-
-              <div className="flex items-center justify-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-linear-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-semibold">
-                  {testimonials[active].name[0]}
-                </div>
-
-                <div className="text-left">
-                  <h4 className="text-white font-semibold">
-                    {testimonials[active].name}
-                  </h4>
-                  <span className="text-sm text-gray-400">
-                    {testimonials[active].role}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Indicators */}
-            <div className="flex justify-center gap-2 mt-8">
-              {testimonials.map((_, i) => (
-                <motion.span
-                  key={i}
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    active === i
-                      ? "bg-linear-to-r from-indigo-500 to-purple-500 scale-125"
-                      : "bg-gray-600"
-                  }`}
-                  layout
-                  transition={{ duration: 0.3 }}
-                />
-              ))}
-            </div>
+    <section className='relative overflow-hidden border-y border-white/5 bg-slate-950/45 py-28'>
+      <div className='absolute left-0 top-1/3 h-72 w-72 rounded-full bg-indigo-600/15 blur-3xl' />
+      <div className='relative mx-auto max-w-6xl px-6'>
+        <div className='mb-14 text-center'>
+          <p className='mb-3 text-xs font-bold uppercase tracking-[.25em] text-cyan-300'>Client notes</p>
+          <h2 className='mb-4 text-4xl font-bold tracking-tight text-white md:text-5xl'>Good work gets remembered.</h2>
+          <p className='mx-auto max-w-xl text-gray-400'>A few words from people I’ve helped turn ideas into useful digital experiences.</p>
+        </div>
+        <div className='grid items-stretch gap-5 lg:grid-cols-[1.2fr_.8fr]'>
+          <motion.div key={active} initial={{ opacity: .4, y: 10 }} animate={{ opacity: 1, y: 0 }} className='relative flex min-h-[330px] flex-col justify-between overflow-hidden rounded-[2rem] border border-cyan-200/15 bg-gradient-to-br from-cyan-300/10 via-white/[.06] to-violet-400/10 p-8 shadow-2xl backdrop-blur-xl sm:p-11'>
+            <div className='absolute -right-12 -top-16 text-[11rem] font-serif leading-none text-white/[.04]'>“</div>
+            <div className='relative'><div className='mb-7 tracking-[.2em] text-cyan-300' aria-label='5 out of 5 stars'>★★★★★</div><p className='max-w-2xl text-xl leading-relaxed text-white sm:text-2xl'>“{message}”</p></div>
+            <div className='relative mt-8 flex items-center gap-4'><div className='flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-300 to-violet-500 font-bold text-slate-950'>{name[0]}</div><div><strong className='block text-white'>{name}</strong><span className='text-sm text-slate-400'>{role}</span></div></div>
+          </motion.div>
+          <div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-1'>
+            {testimonials.map(([client, clientRole], index) => <button key={client} type='button' onClick={() => setActive(index)} className={`group rounded-2xl border p-5 text-left transition ${active === index ? 'border-cyan-300/40 bg-white/10' : 'border-white/10 bg-white/[.035] hover:border-white/25 hover:bg-white/[.07]'}`}><span className='flex items-center gap-3'><span className='flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-bold text-cyan-200'>{client[0]}</span><span><strong className='block text-sm text-white'>{client}</strong><small className='text-xs text-slate-400'>{clientRole}</small></span><span className='ml-auto text-cyan-300 opacity-0 transition group-hover:opacity-100'>↗</span></span></button>)}
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
-  );
+  )
 }

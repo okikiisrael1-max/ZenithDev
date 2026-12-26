@@ -2,9 +2,21 @@
 
 @import "tailwindcss";
 
+@theme { --color-ink: #08111f; --color-electric: #71d9ff; --color-violet: #9b7bff; }
+:root { color-scheme: dark; font-synthesis: none; text-rendering: optimizeLegibility; }
 *{
   font-family: "Manrope", sans-serif;
-}
+  box-sizing: border-box;
+html { scroll-behavior: smooth; }
 body{
-  color: white;
+  margin: 0;
+  min-width: 320px;
+  color: #f6f9ff;
+  background: radial-gradient(circle at 15% 10%, rgba(74,144,255,.18), transparent 28rem), radial-gradient(circle at 85% 30%, rgba(157,92,255,.14), transparent 30rem), #08111f;
+}
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .25; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 80%); }
+::selection { background: rgba(113,217,255,.3); }
+section { scroll-margin-top: 90px; }
+input, textarea { font: inherit; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
 }

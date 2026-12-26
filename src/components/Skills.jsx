@@ -1,67 +1,72 @@
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from 'framer-motion'
 
-const skills = [
-  { name: "React", level: 90 },
-  { name: "JavaScript", level: 85 },
-  { name: "Tailwind CSS", level: 90 },
-  { name: "HTML & CSS", level: 95 },
-  { name: "Node.js", level: 60, status: "In Progress" }
-];
+const skillGroups = [
+  {
+    title: 'Interfaces',
+    text: 'Layouts that look right and work well on any screen.',
+    tools: ['HTML5', 'CSS3', 'Tailwind CSS', 'Responsive UI'],
+  },
+  {
+    title: 'Web and mobile apps',
+    text: 'Interactive products built from reusable components.',
+    tools: ['React', 'React Native', 'JavaScript', 'TypeScript'],
+  },
+  {
+    title: 'Back end',
+    text: 'The server side that connects your product to its data.',
+    tools: ['Node.js', 'Express'],
+  },
+]
 
 const Skills = () => {
   return (
-    <div className="px-[10%] mt-16">
-      <h3 className="text-2xl font-semibold mb-8 text-center text-transparent bg-linear-to-r from-purple-600 to-blue-500 bg-clip-text">
-        Skills & Experience
-      </h3>
-
-      <div className="flex flex-col gap-6">
-        {skills.map((skill, index) => (
-          <div key={index}>
-            {/* Skill Header */}
-            <div className="flex justify-between mb-2">
-              <span className="text-gray-300 font-medium">
-                {skill.name}
-                {skill.status && (
-                  <span className="ml-2 text-sm text-green-400">
-                    ({skill.status})
-                  </span>
-                )}
-              </span>
-
-              <span className="text-gray-400">
-                {skill.level}%
-              </span>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden">
-              <motion.div
-                className="h-full rounded-full bg-linear-to-r from-purple-600 to-blue-500"
-                initial={{ width: 0 }}
-                whileInView={{ width: `${skill.level}%` }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
-                viewport={{ once: true }}
-              />
-            </div>
+    <MotionConfig reducedMotion='user'>
+      <section id='skills' className='w-full px-6 py-24 text-white sm:px-[8%]'>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className='mx-auto max-w-7xl'
+        >
+          <div className='flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between'>
+            <h2
+              style={{ fontFamily: "'Bricolage Grotesque', ui-sans-serif, sans-serif" }}
+              className='text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl'
+            >
+              Skills and experience
+            </h2>
+            <p className='text-lg text-gray-400'>
+              <span className='font-semibold text-white'>5 years</span> building web and mobile products.
+            </p>
           </div>
-        ))}
-      </div>
 
-      {/* Experience Badge */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        viewport={{ once: true }}
-        className="mt-10 flex justify-center"
-      >
-        <div className="px-6 py-3 rounded-full border border-white/10 bg-black/30 backdrop-blur text-gray-300">
-          🚀 <span className="font-semibold text-white">3+ Years</span> Frontend Development Experience
-        </div>
-      </motion.div>
-    </div>
-  );
-};
+          <dl className='mt-12 border-b border-white/10'>
+            {skillGroups.map(({ title, text, tools }) => (
+              <div
+                key={title}
+                className='grid gap-4 border-t border-white/10 py-8 lg:grid-cols-[1fr_2fr] lg:gap-10'
+              >
+                <dt>
+                  <h3 className='text-xl font-semibold'>{title}</h3>
+                  <p className='mt-2 max-w-sm text-gray-400'>{text}</p>
+                </dt>
+                <dd>
+                  <ul className='flex flex-wrap gap-3'>
+                    {tools.map((tool) => (
+                      <li key={tool} className='rounded-lg border border-white/15 bg-white/5 px-4 py-2'>
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
+      </section>
+    </MotionConfig>
+  )
+}
 
-export default Skills;
+export default Skills

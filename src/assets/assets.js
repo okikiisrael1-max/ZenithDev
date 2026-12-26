@@ -16,6 +16,8 @@ import project_2 from './project_2.jpg'
 import project_3 from './project_3.jpg'
 import project_4 from './project_4.jpg'
 import project_5 from './project_5.jpg'
+import project_6 from './project_6.jpg'
+import project_7 from './project_7.jpg'
 
 export const assets = {
     bgImage1,
@@ -37,6 +39,20 @@ export const assets = {
 }
 
 export const projects = [
+    {
+        title : "OMYRA",
+        desc : "Explore the science behind every recipe.",
+        image : project_6,
+        skill : ['React', 'Tailwind', 'Firebase'] , 
+        URL: 'https://omyra-psi.vercel.app/'
+    },
+    {
+        title : "My Unihelp",
+        desc : "Helping Nigerian students succeed through lecture notes, past questions, GPA calculator, student community and more.",
+        image : project_7,
+        skill : ['React', 'Tailwind', 'Firebase', 'Node.js', 'Express', 'PostgreSQL'] , 
+        URL: 'https://myunihelp.com.ng/'
+    },
     {
         title : "Prescripto",
         desc : "Doctor Appointment Booking",
